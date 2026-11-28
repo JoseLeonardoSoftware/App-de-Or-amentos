@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mybudget"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Mybudget — Orçamentos profissionais</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e7ebf1;--brand:#6757e8;--brand2:#8a7cff;--green:#15966b;--red:#d84c5b;--amber:#b7791f;--shadow:0 12px 35px #1d2a4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#101827;color:#dce3ef;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px;letter-spacing:-.7px;padding:0 10px}.logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#8d80ff,#5745dc);display:grid;place-items:center;color:white;font-weight:900}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#9eabc0;text-align:left;padding:12px 14px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#263248;color:white}.nav .ico{width:20px;text-align:center}.side-note{margin-top:auto;color:#8492a8;font-size:12px;padding:12px}.main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:13px}.topbar h1{font-size:27px;letter-spacing:-.8px;margin:3px 0}.top-actions{display:flex;gap:10px;align-items:center}.avatar{background:#e9e6ff;color:#5949d7;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}.btn{padding:10px 15px;border-radius:10px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--brand);color:white;box-shadow:0 5px 14px #6757e833}.primary:hover{background:#5746d8}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0f1;color:var(--red)}.ghost{background:transparent;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:27px;margin-top:10px;letter-spacing:-.8px}.stat small{color:var(--muted)}.stat-icon{width:34px;height:34px;background:#f0efff;color:var(--brand);border-radius:10px;display:grid;place-items:center}.panel{padding:21px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0;letter-spacing:-.3px}.muted{color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th{text-align:left;color:var(--muted);font-size:12px;font-weight:650;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #f0f2f6;font-size:14px}tr:last-child td{border-bottom:0}.pill{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}.pill.Rascunho{background:#f1f3f7;color:#697386}.pill.Enviado{background:#fff6df;color:#9a6a0b}.pill.Aprovado{background:#e4f7ef;color:#16805d}.pill.Recusado{background:#fff0f1;color:#c23f4d}.actions{display:flex;gap:5px}.icon-btn{background:#f6f7fb;border-radius:8px;padding:7px 9px;color:#536078}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:4px}.view{display:none}.view.active{display:block}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#465168}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dfe4ec;border-radius:9px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #6757e81a}.field textarea{min-height:84px;resize:vertical}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.item-row{display:grid;grid-template-columns:2fr .7fr 1fr 38px;gap:9px;align-items:end;margin:10px 0}.item-row input{min-width:0}.total-box{margin-left:auto;max-width:330px;background:#f7f6ff;border:1px solid #e8e4ff;padding:16px;border-radius:12px}.total-line{display:flex;justify-content:space-between;padding:4px 0;color:#59647a}.total-line.final{font-size:20px;font-weight:800;color:var(--ink);border-top:1px solid #ded9ff;margin-top:8px;padding-top:12px}.modal-backdrop{position:fixed;inset:0;background:#10182788;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal-backdrop.open{display:flex}.modal{background:white;border-radius:18px;width:min(850px,100%);max-height:92vh;overflow:auto;padding:24px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{margin:0}.close{font-size:24px;background:transparent;color:#788399}.notice{background:#f1f0ff;color:#5546ca;padding:12px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}.search{max-width:270px}.toast{position:fixed;right:22px;bottom:22px;background:#172033;color:white;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.settings-preview{max-width:600px}.brand-preview{background:#101827;color:white;border-radius:14px;padding:22px;margin:15px 0}.brand-preview strong{font-size:22px}.mobile-nav{display:none}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{padding:13px 15px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.logo{font-size:19px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 10px}.side-note{display:none}.main{padding-top:22px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sidebar{display:block}.logo{margin-bottom:10px}.nav button{font-size:12px}.topbar{align-items:flex-start}.topbar h1{font-size:23px}.top-actions .secondary{display:none}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.item-row{grid-template-columns:1fr 1fr}.item-row .desc{grid-column:1/-1}.item-row .remove{grid-column:2;justify-self:end}.total-box{max-width:none}.modal{padding:17px}}
+@media print{body{background:white}.sidebar,.topbar,.no-print,.modal-head{display:none!important}.app{display:block}.main{padding:0;max-width:none}.panel{box-shadow:none;border:0;padding:0}.print-only{display:block!important}.view{display:none!important}#printArea{display:block!important}}
+.print-only{display:none}
+
+/* Mybudget mobile/PWA polish */
+:root{--brand:#635bdb;--brand2:#8c84ff}
+button,.btn{transition:transform .16s ease,filter .16s ease,background .16s ease}
+button:active,.btn:active{transform:scale(.98)}
+.stat,.panel{box-shadow:0 7px 24px rgba(20,30,55,.045)}
+.logo-mark{box-shadow:0 5px 16px #7868ff44}
+@media(max-width:600px){
+ body{padding-bottom:82px}.app{display:block}.sidebar{position:fixed;z-index:30;bottom:0;left:0;right:0;display:block;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#101827;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px #10182720}.logo{display:none}.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.nav button{display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:8px 3px;border-radius:12px;font-size:10px;min-width:0}.nav .ico{width:auto;font-size:18px}.nav button.active{background:#28354c;color:white}.main{padding:16px 12px 28px}.topbar{margin-bottom:18px;align-items:center}.topbar h1{font-size:22px}.top-actions{gap:7px}.top-actions .btn{padding:9px 11px;font-size:12px}.avatar{width:34px;height:34px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-radius:14px}.stat strong{font-size:20px;overflow-wrap:anywhere}.panel{border-radius:14px;padding:14px}.panel-head{align-items:flex-start;flex-wrap:wrap}.panel-head .toolbar{width:100%}.search{max-width:none;width:100%}.toolbar .btn{flex:1}.table-wrap{margin:0 -4px}table{min-width:590px}.form-grid{gap:12px}.modal-backdrop{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0;max-height:calc(100dvh - 12px);padding:18px 14px calc(22px + env(safe-area-inset-bottom));width:100%;overflow-y:auto;overscroll-behavior:contain}.modal form>.toolbar:last-child{position:sticky;bottom:-1px;background:white;padding:12px 0 calc(8px + env(safe-area-inset-bottom));margin-top:12px!important;border-top:1px solid var(--line);z-index:2}.modal-backdrop{z-index:60}.item-row{gap:8px}.notice{font-size:12px}.install-banner{bottom:90px;right:12px;left:12px}
+}
+.install-banner{display:none;position:fixed;z-index:40;right:20px;bottom:20px;background:#101827;color:white;border-radius:15px;padding:13px 15px;box-shadow:0 12px 36px #10182744;align-items:center;gap:12px;max-width:420px}
+.install-banner.show{display:flex}.install-banner button{white-space:nowrap}
+.finance-chart{display:flex;align-items:flex-end;gap:8px;height:190px;padding:12px 4px;border-bottom:1px solid var(--line);overflow-x:auto}.finance-month{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}.finance-bars{display:flex;align-items:flex-end;gap:4px;height:145px;width:100%;justify-content:center}.finance-bars i{display:block;width:min(38%,18px);min-height:3px;border-radius:5px 5px 0 0;transition:height .35s}.finance-month small{font-size:11px;color:var(--muted)}.finance-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.category-line{display:flex;align-items:center;gap:10px;margin:12px 0}.category-line .cat-track{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;flex:1}.category-line .cat-track span{display:block;height:100%;background:linear-gradient(90deg,#635bdb,#9b8cff);border-radius:99px}.finance-list{display:grid;gap:8px}.finance-item{display:flex;justify-content:space-between;gap:10px;padding:10px;background:var(--bg);border-radius:10px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">M</span> Mybudget</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span> Visão geral</button>
+    <button data-view="budgets"><span class="ico">▤</span> Orçamentos</button>
+    <button data-view="clients"><span class="ico">♙</span> Clientes</button>
+    <button data-view="services"><span class="ico">◇</span> Serviços</button>
+    <button data-view="finance"><span class="ico">◈</span> Finanças</button>
+    <button data-view="settings"><span class="ico">⚙</span> Configurações</button>
+  </nav>
+  <div class="side-note">Protótipo Mybudget · seus dados ficam neste navegador.</div>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div><div class="eyebrow">PAINEL DE CONTROLE</div><h1 id="pageTitle">Visão geral</h1><div class="eyebrow" id="today"></div></div>
+ <div class="top-actions"><button class="btn secondary" onclick="openBudget()">＋ Novo orçamento</button><div class="avatar" id="avatar">M</div></div>
+</header>
+
+<section class="view active" id="dashboard">
+ <div class="cards">
+  <div class="stat"><div class="stat-top">Orçamentos criados <span class="stat-icon">▤</span></div><strong id="statCount">0</strong><small>no total</small></div>
+  <div class="stat"><div class="stat-top">Em aprovação <span class="stat-icon">◷</span></div><strong id="statPending">0</strong><small>enviados ao cliente</small></div>
+  <div class="stat"><div class="stat-top">Aprovados <span class="stat-icon">✓</span></div><strong id="statApproved">0</strong><small>serviços confirmados</small></div>
+  <div class="stat"><div class="stat-top">Valor aprovado <span class="stat-icon">R$</span></div><strong id="statRevenue">R$ 0</strong><small>soma dos aprovados</small></div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h2>Orçamentos recentes</h2><button class="btn secondary" onclick="showView('budgets')">Ver todos →</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Nº / DESCRIÇÃO</th><th>CLIENTE</th><th>DATA</th><th>VALOR</th><th>STATUS</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+ </div>
+ <div class="panel"><div class="panel-head"><h2>Comece por aqui</h2></div><div class="toolbar"><button class="btn secondary" onclick="showView('clients')">＋ Cadastrar cliente</button><button class="btn secondary" onclick="showView('services')">＋ Cadastrar serviço</button><button class="btn primary" onclick="openBudget()">＋ Criar orçamento</button></div></div>
+</section>
+
+<section class="view" id="budgets">
+ <div class="panel">
+  <div class="panel-head"><h2>Todos os orçamentos</h2><div class="toolbar"><input class="search" id="budgetSearch" placeholder="Buscar cliente ou orçamento..." oninput="renderBudgets()"><button class="btn primary" onclick="openBudget()">＋ Novo</button></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Nº / DESCRIÇÃO</th><th>CLIENTE</th><th>DATA</th><th>VALOR</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="budgetRows"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="clients">
+ <div class="panel">
+  <div class="panel-head"><h2>Clientes</h2><button class="btn primary" onclick="openClient()">＋ Novo cliente</button></div>
+  <div class="table-wrap"><table><thead><tr><th>NOME</th><th>TELEFONE</th><th>E-MAIL</th><th>CIDADE</th><th>AÇÕES</th></tr></thead><tbody id="clientRows"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="services">
+ <div class="panel">
+  <div class="panel-head"><h2>Catálogo de serviços</h2><button class="btn primary" onclick="openService()">＋ Novo serviço</button></div>
+  <div class="table-wrap"><table><thead><tr><th>SERVIÇO</th><th>DESCRIÇÃO</th><th>PREÇO PADRÃO</th><th>AÇÕES</th></tr></thead><tbody id="serviceRows"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="finance">
+ <div class="cards" id="financeCards"></div>
+ <div class="panel"><div class="panel-head"><h2>Movimentações</h2><button class="btn primary" onclick="openFinanceModal()">＋ Registrar</button></div><div class="notice">Registre receitas, despesas e aportes/investimentos. Os dados e gráficos são calculados no aparelho.</div><div class="toolbar" style="margin-bottom:12px"><select id="financeMonth" class="search" onchange="renderFinance()"></select></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>TIPO</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>VALOR</th><th></th></tr></thead><tbody id="financeRows"></tbody></table></div></div>
+ <div class="panel"><div class="panel-head"><h2>Receitas x Despesas</h2></div><div id="financeChart" class="finance-chart"></div></div>
+ <div class="panel"><div class="panel-head"><h2>Despesas por categoria</h2></div><div id="categoryChart"></div></div>
+ <div class="panel"><div class="panel-head"><h2>Investimentos registrados</h2></div><div id="investmentSummary"></div></div>
+</section>
+
+<section class="view" id="settings">
+ <div class="panel settings-preview">
+  <div class="panel-head"><h2>Dados do profissional</h2></div>
+  <div class="notice">Essas informações aparecem nos orçamentos que você gerar. Preencha para personalizar seus documentos.</div>
+  <div class="form-grid">
+   <div class="field"><label>Nome / Empresa</label><input id="bizName" placeholder="Ex.: João Serviços"></div>
+   <div class="field"><label>Telefone / WhatsApp</label><input id="bizPhone" placeholder="(71) 99999-9999"></div>
+   <div class="field"><label>E-mail</label><input id="bizEmail" type="email" placeholder="contato@empresa.com"></div>
+   <div class="field"><label>Cidade / Estado</label><input id="bizCity" placeholder="Salvador - BA"></div>
+   <div class="field full"><label>Endereço (opcional)</label><input id="bizAddress" placeholder="Rua, número, bairro"></div>
+   <div class="field full"><label>Texto padrão no rodapé</label><textarea id="bizFooter" placeholder="Obrigado pela preferência!"></textarea></div>
+  </div>
+  <div class="toolbar" style="margin-top:16px"><button class="btn primary" onclick="saveSettings()">Salvar configurações</button><button class="btn secondary" onclick="exportData()">Exportar backup JSON</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Importar backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+  <div class="brand-preview"><div style="color:#a9a2ff;font-size:12px;letter-spacing:2px">SEU NEGÓCIO</div><strong id="previewBiz">Mybudget</strong><div id="previewContact" style="color:#aeb9cb;font-size:13px;margin-top:6px">Configure seus dados para personalizar os orçamentos.</div></div>
+  <button class="btn danger" onclick="resetData()">Apagar todos os dados de teste</button>
+ </div>
+</section>
+
+<section id="printArea" class="print-only"></section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="budgetModal"><div class="modal">
+ <div class="modal-head"><h2 id="budgetModalTitle">Novo orçamento</h2><button class="close" onclick="closeModal('budgetModal')">×</button></div>
+ <div class="notice">Preencha os dados abaixo. O total é calculado automaticamente e você poderá imprimir ou salvar em PDF.</div>
+ <form id="budgetForm" onsubmit="saveBudget(event)">
+  <input type="hidden" id="budgetId">
+  <div class="form-grid">
+   <div class="field"><label>Cliente *</label><select id="budgetClient" required></select></div>
+   <div class="field"><label>Descrição do orçamento *</label><input id="budgetTitle" required placeholder="Ex.: Reforma da cozinha"></div>
+   <div class="field"><label>Data</label><input id="budgetDate" type="date" required></div>
+   <div class="field"><label>Validade (dias)</label><input id="budgetValidity" type="number" min="1" value="15"></div>
+   <div class="field full"><label>Observações para o cliente</label><textarea id="budgetNotes" placeholder="Prazo de execução, condições de pagamento..."></textarea></div>
+  </div>
+  <div style="margin-top:22px"><div class="panel-head"><h2>Itens do orçamento</h2><button type="button" class="btn secondary" onclick="addItem()">＋ Adicionar item</button></div><div id="itemsContainer"></div></div>
+  <div class="total-box" style="margin-top:18px">
+   <div class="field"><label>Desconto (R$)</label><input id="budgetDiscount" type="number" min="0" step=".01" value="0" oninput="calcTotal()"></div>
+   <div class="total-line"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div>
+   <div class="total-line final"><span>Total</span><b id="grandTotal">R$ 0,00</b></div>
+  </div>
+  <div class="toolbar" style="justify-content:flex-end;margin-top:22px"><button type="button" class="btn secondary" onclick="closeModal('budgetModal')">Cancelar</button><button type="submit" class="btn primary">Salvar orçamento</button></div>
+ </form>
+</div></div>
+
+<div class="modal-backdrop" id="clientModal"><div class="modal" style="max-width:600px">
+ <div class="modal-head"><h2 id="clientModalTitle">Novo cliente</h2><button class="close" onclick="closeModal('clientModal')">×</button></div>
+ <form id="clientForm" onsubmit="saveClient(event)"><input type="hidden" id="clientId"><div class="form-grid">
+  <div class="field full"><label>Nome completo / Empresa *</label><input id="clientName" required></div>
+  <div class="field"><label>Telefone / WhatsApp</label><input id="clientPhone"></div><div class="field"><label>E-mail</label><input id="clientEmail" type="email"></div>
+  <div class="field"><label>Cidade</label><input id="clientCity"></div><div class="field"><label>CPF / CNPJ (opcional)</label><input id="clientDoc"></div>
+  <div class="field full"><label>Endereço</label><input id="clientAddress"></div>
+ </div><div class="toolbar" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn secondary" onclick="closeModal('clientModal')">Cancelar</button><button class="btn primary">Salvar cliente</button></div></form>
+</div></div>
+
+<div class="modal-backdrop" id="serviceModal"><div class="modal" style="max-width:600px">
+ <div class="modal-head"><h2 id="serviceModalTitle">Novo serviço</h2><button class="close" onclick="closeModal('serviceModal')">×</button></div>
+ <form id="serviceForm" onsubmit="saveService(event)"><input type="hidden" id="serviceId"><div class="form-grid">
+  <div class="field full"><label>Nome do serviço *</label><input id="serviceName" required></div>
+  <div class="field full"><label>Descrição</label><textarea id="serviceDesc"></textarea></div>
+  <div class="field"><label>Preço padrão (R$) *</label><input id="servicePrice" type="number" min="0" step=".01" required></div>
+ </div><div class="toolbar" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn secondary" onclick="closeModal('serviceModal')">Cancelar</button><button class="btn primary">Salvar serviço</button></div></form>
+</div></div>
+<div class="modal-backdrop" id="financeModal"><div class="modal" style="max-width:600px"><div class="modal-head"><h2>Nova movimentação</h2><button class="close" onclick="closeModal('financeModal')">×</button></div><form id="financeForm" onsubmit="saveFinance(event)"><div class="form-grid"><div class="field"><label>Tipo *</label><select id="financeType" required><option value="income">Receita</option><option value="expense">Despesa</option><option value="investment">Investimento / aporte</option></select></div><div class="field"><label>Valor (R$) *</label><input id="financeAmount" type="number" min="0.01" step=".01" required></div><div class="field"><label>Data *</label><input id="financeDate" type="date" required></div><div class="field"><label>Categoria *</label><input id="financeCategory" placeholder="Ex.: Alimentação, vendas" required></div><div class="field full"><label>Descrição *</label><input id="financeDescription" placeholder="Ex.: venda de produto, aluguel" required></div></div><div class="toolbar" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn secondary" onclick="closeModal('financeModal')">Cancelar</button><button type="submit" class="btn primary">Salvar movimentação</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<div class="install-banner" id="installBanner"><div style="flex:1"><b>Instale o Mybudget</b><div style="font-size:12px;color:#cbd5e1">Acesso rápido como aplicativo</div></div><button class="btn primary" id="installBtn">Instalar</button><button class="close" style="color:white" id="dismissInstall" aria-label="Fechar">×</button></div>
+
+<script>
+const KEY='mybudget_data_v1';
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let data=loadData();
+function blank(){return {clients:[],services:[],budgets:[],transactions:[],settings:{name:'',phone:'',email:'',city:'',address:'',footer:'Obrigado pela preferência!'}}}
+function loadData(){try{let saved=JSON.parse(localStorage.getItem(KEY)||'{}');return {...blank(),...saved,transactions:saved.transactions||[]}}catch(e){return blank()}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=({dashboard:'Visão geral',budgets:'Orçamentos',clients:'Clientes',services:'Serviços',finance:'Finanças',settings:'Configurações'})[id];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function renderAll(){renderDashboard();renderBudgets();renderClients();renderServices();renderSettings();renderFinance()}
+function renderDashboard(){
+ document.getElementById('statCount').textContent=data.budgets.length;
+ document.getElementById('statPending').textContent=data.budgets.filter(b=>b.status==='Enviado').length;
+ let approved=data.budgets.filter(b=>b.status==='Aprovado');document.getElementById('statApproved').textContent=approved.length;
+ document.getElementById('statRevenue').textContent=money(approved.reduce((s,b)=>s+b.total,0));
+ let rows=[...data.budgets].sort((a,b)=>b.created-a.created).slice(0,5);
+ document.getElementById('recentRows').innerHTML=rows.length?rows.map(b=>budgetRow(b,false)).join(''):'<tr><td colspan="6" class="empty"><b>Nenhum orçamento ainda</b>Crie seu primeiro orçamento para começar.</td></tr>';
+}
+function budgetRow(b,full=true){let c=data.clients.find(x=>x.id===b.clientId);return `<tr><td><b>${esc(b.title)}</b><br><small class="muted">#${esc(b.number)}</small></td><td>${esc(c?.name||'Cliente removido')}</td><td>${fmtDate(b.date)}</td><td><b>${money(b.total)}</b></td><td><span class="pill ${b.status}">${b.status}</span></td><td><div class="actions"><button class="icon-btn" title="Visualizar / PDF" onclick="printBudget('${b.id}')">PDF</button><button class="icon-btn" title="Editar" onclick="editBudget('${b.id}')">✎</button>${full?`<button class="icon-btn" title="Status" onclick="changeStatus('${b.id}')">↻</button>`:''}<button class="icon-btn" title="Excluir" onclick="deleteBudget('${b.id}')">×</button></div></td></tr>`}
+function renderBudgets(){let q=(document.getElementById('budgetSearch')?.value||'').toLowerCase();let arr=[...data.budgets].sort((a,b)=>b.created-a.created).filter(b=>(b.title+' '+(data.clients.find(c=>c.id===b.clientId)?.name||'')+' '+b.number).toLowerCase().includes(q));document.getElementById('budgetRows').innerHTML=arr.length?arr.map(b=>budgetRow(b)).join(''):'<tr><td colspan="6" class="empty"><b>Nenhum resultado</b>Crie um orçamento ou ajuste a busca.</td></tr>'}
+function renderClients(){document.getElementById('clientRows').innerHTML=data.clients.length?data.clients.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td>${esc(c.email||'—')}</td><td>${esc(c.city||'—')}</td><td><div class="actions"><button class="icon-btn" onclick="editClient('${c.id}')">✎</button><button class="icon-btn" onclick="deleteClient('${c.id}')">×</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty"><b>Você ainda não cadastrou clientes</b>Adicione clientes para vinculá-los aos orçamentos.</td></tr>'}
+function renderServices(){document.getElementById('serviceRows').innerHTML=data.services.length?data.services.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.desc||'—')}</td><td><b>${money(s.price)}</b></td><td><div class="actions"><button class="icon-btn" onclick="editService('${s.id}')">✎</button><button class="icon-btn" onclick="deleteService('${s.id}')">×</button></div></td></tr>`).join(''):'<tr><td colspan="4" class="empty"><b>Nenhum serviço cadastrado</b>Cadastre serviços frequentes para agilizar seus orçamentos.</td></tr>'}
+function renderSettings(){let s=data.settings;['name','phone','email','city','address','footer'].forEach(k=>{let el=document.getElementById('biz'+k[0].toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=s[k]||''});document.getElementById('previewBiz').textContent=s.name||'Mybudget';document.getElementById('previewContact').textContent=[s.phone,s.email,s.city].filter(Boolean).join(' · ')||'Configure seus dados para personalizar os orçamentos.';document.getElementById('avatar').textContent=(s.name||'M').trim()[0].toUpperCase()}
+function saveSettings(){['name','phone','email','city','address','footer'].forEach(k=>data.settings[k]=document.getElementById('biz'+k[0].toUpperCase()+k.slice(1)).value.trim());persist();toast('Configurações salvas!')}
+function openClient(c=null){document.getElementById('clientForm').reset();document.getElementById('clientId').value=c?.id||'';document.getElementById('clientModalTitle').textContent=c?'Editar cliente':'Novo cliente';['Name','Phone','Email','City','Doc','Address'].forEach(k=>document.getElementById('client'+k).value=c?.[k.toLowerCase()]||'');openModal('clientModal')}
+function saveClient(e){e.preventDefault();let id=document.getElementById('clientId').value;let c={id:id||uid(),name:clientName.value.trim(),phone:clientPhone.value.trim(),email:clientEmail.value.trim(),city:clientCity.value.trim(),doc:clientDoc.value.trim(),address:clientAddress.value.trim()};if(id)data.clients=data.clients.map(x=>x.id===id?c:x);else data.clients.push(c);persist();closeModal('clientModal');toast('Cliente salvo!')}
+function editClient(id){openClient(data.clients.find(c=>c.id===id))}
+function deleteClient(id){if(!confirm('Excluir este cliente? Orçamentos existentes serão mantidos.'))return;data.clients=data.clients.filter(c=>c.id!==id);persist();toast('Cliente excluído.')}
+function openService(s=null){document.getElementById('serviceForm').reset();serviceId.value=s?.id||'';serviceModalTitle.textContent=s?'Editar serviço':'Novo serviço';serviceName.value=s?.name||'';serviceDesc.value=s?.desc||'';servicePrice.value=s?.price??'';openModal('serviceModal')}
+function saveService(e){e.preventDefault();let id=serviceId.value,s={id:id||uid(),name:serviceName.value.trim(),desc:serviceDesc.value.trim(),price:Number(servicePrice.value)};if(id)data.services=data.services.map(x=>x.id===id?s:x);else data.services.push(s);persist();closeModal('serviceModal');toast('Serviço salvo!')}
+function editService(id){openService(data.services.find(s=>s.id===id))}
+function deleteService(id){if(!confirm('Excluir este serviço do catálogo?'))return;data.services=data.services.filter(s=>s.id!==id);persist();toast('Serviço excluído.')}
+function openBudget(b=null){
+ if(!data.clients.length){toast('Cadastre pelo menos um cliente primeiro.');showView('clients');return}
+ document.getElementById('budgetForm').reset();budgetId.value=b?.id||'';budgetModalTitle.textContent=b?'Editar orçamento':'Novo orçamento';budgetClient.innerHTML=data.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ budgetDate.value=b?.date||today();budgetTitle.value=b?.title||'';budgetValidity.value=b?.validity??15;budgetNotes.value=b?.notes||'';budgetDiscount.value=b?.discount??0;budgetClient.value=b?.clientId||data.clients[0].id;itemsContainer.innerHTML='';
+ (b?.items||[{desc:'',qty:1,price:0}]).forEach(addItemData);calcTotal();openModal('budgetModal')
+}
+function addItemData(item){let d=document.createElement('div');d.className='item-row';d.innerHTML=`<div class="field desc"><label>Descrição</label><input class="it-desc" placeholder="Ex.: Mão de obra" value="${esc(item.desc)}" list="serviceOptions"></div><div class="field"><label>Qtd.</label><input class="it-qty" type="number" min=".01" step=".01" value="${item.qty}" oninput="calcTotal()"></div><div class="field"><label>Valor unitário</label><input class="it-price" type="number" min="0" step=".01" value="${item.price}" oninput="calcTotal()"></div><button type="button" class="icon-btn remove" onclick="this.parentElement.remove();calcTotal()">×</button>`;itemsContainer.appendChild(d);let desc=d.querySelector('.it-desc');desc.addEventListener('change',()=>{let s=data.services.find(x=>x.name.toLowerCase()===desc.value.toLowerCase());if(s){d.querySelector('.it-price').value=s.price;calcTotal()}})}
+function addItem(){addItemData({desc:'',qty:1,price:0})}
+function calcTotal(){let subtotal=[...document.querySelectorAll('.item-row')].reduce((sum,r)=>sum+(Number(r.querySelector('.it-qty').value)||0)*(Number(r.querySelector('.it-price').value)||0),0);let discount=Math.max(0,Number(budgetDiscount.value)||0);document.getElementById('subtotal').textContent=money(subtotal);document.getElementById('grandTotal').textContent=money(Math.max(0,subtotal-discount));return {subtotal,total:Math.max(0,subtotal-discount)}}
+function saveBudget(e){e.preventDefault();let {subtotal,total}=calcTotal();let items=[...document.querySelectorAll('.item-row')].map(r=>({desc:r.querySelector('.it-desc').value.trim(),qty:Number(r.querySelector('.it-qty').value)||0,price:Number(r.querySelector('.it-price').value)||0})).filter(i=>i.desc&&i.qty>0);if(!items.length){toast('Adicione ao menos um item com descrição.');return}let id=budgetId.value,old=data.budgets.find(b=>b.id===id);let b={id:id||uid(),number:old?.number||String(Date.now()).slice(-6),clientId:budgetClient.value,title:budgetTitle.value.trim(),date:budgetDate.value,validity:Number(budgetValidity.value)||15,notes:budgetNotes.value.trim(),items,subtotal,discount:Number(budgetDiscount.value)||0,total,status:old?.status||'Rascunho',created:old?.created||Date.now()};if(id)data.budgets=data.budgets.map(x=>x.id===id?b:x);else data.budgets.push(b);persist();closeModal('budgetModal');toast('Orçamento salvo com sucesso!')}
+function editBudget(id){openBudget(data.budgets.find(b=>b.id===id))}
+function deleteBudget(id){if(!confirm('Excluir este orçamento permanentemente?'))return;data.budgets=data.budgets.filter(b=>b.id!==id);persist();toast('Orçamento excluído.')}
+function changeStatus(id){let b=data.budgets.find(x=>x.id===id);let options=['Rascunho','Enviado','Aprovado','Recusado'];let next=prompt('Digite o novo status: Rascunho, Enviado, Aprovado ou Recusado',b.status);if(next===null)return;next=options.find(x=>x.toLowerCase()===next.trim().toLowerCase());if(!next){toast('Status inválido.');return}b.status=next;persist();toast('Status atualizado.')}
+function fmtDate(d){if(!d)return'—';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
+function openFinanceModal(){financeForm.reset();financeDate.value=today();openModal('financeModal')}
+function saveFinance(e){e.preventDefault();data.transactions.push({id:uid(),type:financeType.value,amount:Number(financeAmount.value),date:financeDate.value,category:financeCategory.value.trim(),description:financeDescription.value.trim()});persist();closeModal('financeModal');toast('Movimentação registrada!')}
+function deleteFinance(id){if(!confirm('Excluir esta movimentação?'))return;data.transactions=data.transactions.filter(x=>x.id!==id);persist();toast('Movimentação excluída.')}
+function renderFinance(){let sel=document.getElementById('financeMonth');if(!sel)return;let month=today().slice(0,7);let months=[...new Set([month,...data.transactions.map(t=>t.date.slice(0,7))])].sort().reverse();let previous=sel.value;sel.innerHTML=months.map(m=>`<option value="${m}">${m.slice(5,7)}/${m.slice(0,4)}</option>`).join('');if(months.includes(previous))sel.value=previous;let chosen=sel.value||month;let tx=data.transactions.filter(t=>t.date.startsWith(chosen));let income=tx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),expenses=tx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),invest=tx.filter(t=>t.type==='investment').reduce((s,t)=>s+t.amount,0),profit=income-expenses-invest;document.getElementById('financeCards').innerHTML=[['Receitas',income,'#16966b'],['Despesas',expenses,'#d84c5b'],['Investido',invest,'#635bdb'],['Saldo livre',profit,profit>=0?'#15966b':'#d84c5b']].map(([l,v,c])=>`<div class="stat"><div class="stat-top">${l}</div><strong style="color:${c}">${money(v)}</strong><small>${chosen.slice(5,7)}/${chosen.slice(0,4)}</small></div>`).join('');let rows=[...tx].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${fmtDate(t.date)}</td><td>${({income:'Receita',expense:'Despesa',investment:'Investimento'})[t.type]}</td><td>${esc(t.description)}</td><td>${esc(t.category)}</td><td><b>${money(t.amount)}</b></td><td><button class="icon-btn" onclick="deleteFinance('${t.id}')">×</button></td></tr>`).join('');document.getElementById('financeRows').innerHTML=rows||'<tr><td colspan="6" class="empty"><b>Sem movimentações neste período</b>Registre uma receita, despesa ou investimento.</td></tr>';let monthsAll=[...new Set(data.transactions.map(t=>t.date.slice(0,7)))].sort().slice(-6);let chartData=monthsAll.map(m=>{let x=data.transactions.filter(t=>t.date.startsWith(m));return {m,inc:x.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp:x.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0)}});let max=Math.max(1,...chartData.flatMap(x=>[x.inc,x.exp]));document.getElementById('financeChart').innerHTML=chartData.length?chartData.map(x=>`<div class="finance-month"><div class="finance-bars"><i title="Receitas ${money(x.inc)}" style="height:${x.inc/max*100}%;background:#18a777"></i><i title="Despesas ${money(x.exp)}" style="height:${x.exp/max*100}%;background:#e65c68"></i></div><small>${x.m.slice(5)}</small></div>`).join('')+'<div class="finance-legend"><span><i class="legend-dot" style="background:#18a777"></i>Receitas</span><span><i class="legend-dot" style="background:#e65c68"></i>Despesas</span></div>':'<div class="empty">Registre movimentações para gerar o gráfico.</div>';let categories={};tx.filter(t=>t.type==='expense').forEach(t=>categories[t.category]=(categories[t.category]||0)+t.amount);let cats=Object.entries(categories).sort((a,b)=>b[1]-a[1]),catMax=Math.max(1,...cats.map(c=>c[1]));document.getElementById('categoryChart').innerHTML=cats.length?cats.map(([name,val])=>`<div class="category-line"><div style="width:35%;font-size:13px">${esc(name)}</div><div class="cat-track"><span style="width:${val/catMax*100}%"></span></div><b style="font-size:13px">${money(val)}</b></div>`).join(''):'<div class="empty">Despesas por categoria aparecerão aqui.</div>';let investments=data.transactions.filter(t=>t.type==='investment'&&t.date.startsWith(chosen));document.getElementById('investmentSummary').innerHTML=investments.length?`<div class="finance-list">${investments.map(t=>`<div class="finance-item"><span>${esc(t.description)} <small class="muted">· ${esc(t.category)}</small></span><b>${money(t.amount)}</b></div>`).join('')}<div class="finance-item"><b>Total do período</b><b>${money(invest)}</b></div></div>`:'<div class="empty">Nenhum investimento registrado neste período.</div>'}
+function printBudget(id){
+ let b=data.budgets.find(x=>x.id===id),c=data.clients.find(x=>x.id===b.clientId)||{},s=data.settings;
+ let rows=b.items.map(i=>`<tr><td>${esc(i.desc)}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>${money(i.qty*i.price)}</td></tr>`).join('');
+ let phone=c.phone?`<br>Telefone: ${esc(c.phone)}`:'';let address=c.address?`<br>Endereço: ${esc(c.address)}`:'';
+ document.getElementById('printArea').innerHTML=`<div style="font-family:Arial,sans-serif;color:#202838;max-width:850px;margin:20px auto;padding:25px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #6757e8;padding-bottom:20px"><div><h1 style="margin:0;color:#5546d8">${esc(s.name||'Mybudget')}</h1><div style="color:#687386">${esc(s.city||'')}${s.phone?' · '+esc(s.phone):''}<br>${esc(s.email||'')}</div></div><div style="text-align:right"><h2 style="margin:0">ORÇAMENTO</h2><b>#${esc(b.number)}</b><br>Data: ${fmtDate(b.date)}<br>Validade: ${b.validity} dias</div></div><h3>Cliente</h3><b>${esc(c.name||'')}</b>${phone}${address}<h2 style="margin-top:30px">${esc(b.title)}</h2><table style="width:100%;border-collapse:collapse;margin-top:15px"><thead><tr style="background:#f0efff"><th style="text-align:left;padding:12px">Descrição</th><th>Qtd.</th><th>Valor unit.</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table><div style="margin:20px 0 20px auto;max-width:300px"><p>Subtotal: <b>${money(b.subtotal)}</b></p><p>Desconto: <b>${money(b.discount)}</b></p><h2 style="border-top:2px solid #ddd;padding-top:12px">Total: ${money(b.total)}</h2></div>${b.notes?`<h3>Observações</h3><p>${esc(b.notes)}</p>`:''}<p style="margin-top:45px;color:#687386;border-top:1px solid #ddd;padding-top:15px">${esc(s.footer||'Obrigado pela preferência!')}</p></div>`;
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));window.print();setTimeout(()=>{document.getElementById('printArea').innerHTML='';showView('budgets')},500)
+}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mybudget-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportado!')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.clients)||!Array.isArray(d.budgets))throw Error();data={...blank(),...d};persist();toast('Backup importado!')}catch(err){alert('Arquivo de backup inválido.')}};r.readAsText(f);e.target.value=''}
+function resetData(){if(!confirm('Isso apagará clientes, serviços, orçamentos e configurações deste navegador. Continuar?'))return;data=blank();persist();toast('Dados de teste apagados.')}
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+renderAll();
+
+// PWA installation and offline shell
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBanner').classList.add('show')});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installBanner').classList.remove('show')}else toast('Abra o menu do navegador e escolha instalar aplicativo.')});
+document.getElementById('dismissInstall').addEventListener('click',()=>document.getElementById('installBanner').classList.remove('show'));
+if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
